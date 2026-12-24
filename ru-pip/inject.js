@@ -1,4 +1,7 @@
 (async () => {
+    if (!document.pictureInPictureEnabled)
+        return;
+
     const videos = Array.from(document.querySelectorAll('video'))
         .filter(video => video.readyState != 0)
         .filter(video => video.disablePictureInPicture == false)
