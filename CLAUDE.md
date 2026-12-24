@@ -4,7 +4,7 @@ This file provides guidance to Claude Code (claude.ai/code) when working with co
 
 ## Overview
 
-Browser extensions playground - collection of Chrome/Chromium browser extensions using Manifest V2. Each extension is independent project in its own directory.
+Browser extensions playground - collection of Chrome/Chromium browser extensions using Manifest V2 and V3 (ru-tab-switch, ru-pip, ru-copy_url are V3). Each extension is independent project in its own directory.
 
 ## Repository Structure
 
@@ -25,13 +25,13 @@ Keyboard shortcut (Alt+A) for switching to last active tab. Uses `chrome.storage
 YouTube download extension with AWS backend. Context menu on YouTube videos for MP3/MP4 downloads. Uses `chrome.storage.sync` for auth state. Authorization options page not yet implemented (see TODO.md:3).
 
 ### ru-pip
-Picture-in-Picture mode for videos. Injects script via `chrome.tabs.executeScript` to trigger PiP API. Browser action with Alt+P shortcut.
+Picture-in-Picture mode for videos. Injects script via `chrome.scripting.executeScript` on action click to trigger PiP API. Action with Alt+P shortcut (`_execute_action`).
 
 ### ru-page_action
 Demo extension showing page actions with declarative content rules. Shows page action only on developer.chrome.com. Includes storage API and context menu examples.
 
 ### ru-copy_url
-Creates new tabs and context menus. Demonstrates `chrome.extension.getURL()` for local resources.
+Creates new tabs and context menus. Demonstrates `chrome.runtime.getURL()` for local resources.
 
 ## Development Commands
 
@@ -62,10 +62,10 @@ All extensions use `"persistent": false` background scripts (event pages). Scrip
 **Content Scripts vs Background:**
 - Background scripts have full extension API access, no DOM access
 - Content scripts have DOM access, limited extension APIs
-- Communication via `chrome.tabs.executeScript` or messaging APIs
+- Communication via `chrome.scripting.executeScript` or messaging APIs
 
 **Manifest V2:**
-This codebase uses Manifest V2. Be aware Chrome is migrating to V3 (different background script model, no `chrome.tabs.executeScript`, different permissions).
+Mixed codebase: V3 extensions (ru-tab-switch, ru-pip, ru-copy_url) use `service_worker`, `action`, `chrome.scripting`, `host_permissions`. Others still V2 (`browser_action`, `background.scripts`, `chrome.tabs.executeScript`).
 
 ## Code Style
 
