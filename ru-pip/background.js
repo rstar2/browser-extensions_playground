@@ -1,7 +1,7 @@
-if (!document.pictureInPictureEnabled) {
-    chrome.browserAction.setTitle({ title: 'Picture-in-Picture NOT supported' });
-} else {
-    chrome.browserAction.onClicked.addListener(tab => {
-        chrome.tabs.executeScript({ file: 'inject.js', allFrames: true });
+// "document" is not available in a service worker, so PiP support is checked in inject.js
+chrome.action.onClicked.addListener(tab => {
+    chrome.scripting.executeScript({
+        target: { tabId: tab.id, allFrames: true },
+        files: ['inject.js']
     });
-}
+});
